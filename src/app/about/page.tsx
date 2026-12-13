@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { CinematicBackdrop } from "@/components/layout/CinematicBackdrop";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { Container } from "@/components/ui/Container";
-import { Eyebrow, PageTitle } from "@/components/ui/Typography";
+import { Eyebrow } from "@/components/ui/Typography";
+import { AboutBio } from "@/components/about/AboutBio";
+import { AboutIntro } from "@/components/about/AboutIntro";
 import { ProfileDetails } from "@/components/about/ProfileDetails";
 import { about } from "@/content/about";
 import { siteConfig } from "@/config/site";
@@ -16,52 +16,55 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <CinematicBackdrop />
-      <main className="relative z-10">
-        <Container
-          as="section"
-          className="grid items-start gap-12.5 pt-45 pb-35 lg:grid-cols-[1fr_1.2fr] lg:gap-20"
-        >
-          <div className="relative aspect-4/5 w-full translate-z-0 overflow-hidden rounded-xl border border-line bg-ink-raised">
-            <Image
-              src={about.portrait}
-              alt={about.portraitAlt}
-              fill
-              preload
-              placeholder="blur"
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="media-locked object-cover"
-            />
+      <main>
+        {/*
+          Same language as the home page: full-bleed media flush to the screen
+          edge, beside a near-black panel. On
+          desktop the portrait is exactly screen height at its true 4:5 shape (never cropped) and the copy
+          takes the remaining width. If the copy runs taller than the screen,
+          the portrait stays pinned while it scrolls, so no gap ever shows.
+        */}
+        <section className="grid grid-cols-1 lg:min-h-svh lg:grid-cols-[auto_minmax(0,1fr)]">
+          {/* Inset from the edges; on desktop its top lines up with the text on the right and it fills the
+              rest of the screen height, still at its true 4:5 shape. */}
+          <div className="p-3 sm:p-4 lg:sticky lg:top-0 lg:self-start lg:p-5 lg:pt-[calc(var(--spacing-header)+2rem)]">
+            <div className="relative aspect-4/5 w-full lg:h-[calc(100svh-var(--spacing-header)-3.25rem)] lg:w-auto">
+              <Image
+                src={about.portrait}
+                alt={about.portraitAlt}
+                fill
+                preload
+                placeholder="blur"
+                sizes="(min-width: 1024px) 80svh, 100vw"
+                className="media-locked object-cover"
+              />
+            </div>
           </div>
 
-          <div className="flex flex-col gap-6">
-            <div>
+          <div className="relative flex flex-col gap-14 overflow-hidden bg-ink px-6 py-16 @container sm:px-10 lg:px-16 lg:pt-[calc(var(--spacing-header)+2rem)] lg:pb-16">
+            {/* Title spans the full pane; sized in container units so it scales with the pane's width. */}
+            <div className="relative">
               <Eyebrow>Background &amp; Focus</Eyebrow>
-              <PageTitle className="mt-3 mb-2 text-[clamp(2.5rem,4.5vw,4rem)]">About Me</PageTitle>
+              <AboutIntro className="mt-5 text-[clamp(1.9rem,6.8cqw,5.1rem)] leading-[1.02]" />
             </div>
 
-            <div className="space-y-6 text-[1.05rem] leading-[1.8] text-muted [&_strong]:font-bold [&_strong]:text-white">
-              <p>
-                I&apos;m <strong>{about.ownerName}</strong>, a freelance videographer and filmmaker
-                operating under <strong>{siteConfig.name}</strong>. My interest in filmmaking started
-                back in the early 2010s, inspired by watching video game montages and creating them
-                myself. What began as a fascination with how those videos were put together grew
-                into a passion for creating content that people genuinely enjoy. My main strength
-                lies in post-production and editing. Whether it&apos;s a corporate promotional video
-                or a social media short, my focus is simply on bringing your vision to life.
-              </p>
-              <p>
-                I provide videography services across the Lower Mainland. Operating solo allows me
-                to stay flexible on set and keep communication direct, making the entire process
-                smooth and efficient. I am always looking forward to improving my skills, expanding
-                my portfolio, and taking on new projects. Let&apos;s make something very rare
-                together.
-              </p>
+            {/*
+              Body left-aligned under the title, with the details list as its
+              own column to the right on wide screens. Narrower screens put
+              the list beneath the body.
+            */}
+            <div className="relative flex flex-1 items-center">
+              <div className="flex w-full flex-col gap-10 xl:flex-row xl:items-start xl:gap-24">
+                <AboutBio className="xl:flex-1" />
+                {/* In the narrow side column each row stacks its label above its value. */}
+                <ProfileDetails
+                  details={about.details}
+                  className="w-full max-w-[30rem] xl:w-60 xl:shrink-0 xl:gap-5 xl:border-t-0 xl:pt-0 xl:[&>div]:flex-col xl:[&>div]:items-start xl:[&>div]:gap-1.5 xl:[&_dd]:text-left"
+                />
+              </div>
             </div>
-
-            <ProfileDetails details={about.details} />
           </div>
-        </Container>
+        </section>
       </main>
       <SiteFooter />
     </>

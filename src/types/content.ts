@@ -17,6 +17,8 @@ export type Work = {
 
 export type Testimonial = {
   client: string;
+  /** Neighbourhood and/or city shown under the client name. */
+  location: string;
   logo: StaticImageData;
   quote: string;
 };

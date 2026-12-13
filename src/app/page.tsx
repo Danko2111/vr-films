@@ -10,7 +10,7 @@ export default function HomePage() {
     <>
       <main>
         <Hero />
-        <section aria-label="Featured work" className="flex flex-col">
+        <section id="featured-work" aria-label="Featured work" className="grid grid-cols-1 md:grid-cols-2">
           {featuredWorks.map((work) => (
             <FeaturedWork key={work.slug} work={work} />
           ))}

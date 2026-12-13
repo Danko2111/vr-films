@@ -21,13 +21,15 @@ export function SiteFooter({ showCta = true }: SiteFooterProps) {
       <Container>
         {showCta ? (
           <>
-            <Reveal className="mb-30 text-center">
+            <Reveal className="mb-30 text-center @container">
               <p className="mb-6 text-sm font-bold tracking-[3px] uppercase">
                 Let&apos;s make something very rare
               </p>
+              {/* Sized in container units so the words span the footer's full width
+                  (the text measures ~6.72em wide in this font and tracking). */}
               <Link
                 href="/contact"
-                className="inline-block text-[clamp(2.5rem,8vw,8.5rem)] leading-[0.95] font-extrabold tracking-[-2px] uppercase transition duration-400 hover:scale-[1.02] hover:text-[#d0d0d0]"
+                className="block text-[14.6cqw] leading-[0.95] font-extrabold tracking-[-0.02em] whitespace-nowrap uppercase transition duration-400 hover:scale-[1.02] hover:text-[#d0d0d0]"
               >
                 Get in touch
               </Link>

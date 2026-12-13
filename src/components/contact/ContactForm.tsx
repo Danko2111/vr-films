@@ -23,7 +23,10 @@ async function submitContact(
   form: HTMLFormElement,
   turnstileToken: string,
 ): Promise<ContactResponse> {
-  const payload = { ...Object.fromEntries(new FormData(form)), [TURNSTILE_FIELD]: turnstileToken };
+  const payload = {
+    ...Object.fromEntries(new FormData(form)),
+    [TURNSTILE_FIELD]: turnstileToken,
+  };
   try {
     const response = await fetch("/api/contact", {
       method: "POST",
@@ -32,11 +35,14 @@ async function submitContact(
     });
     return (await response.json()) as ContactResponse;
   } catch {
-    return { ok: false, error: "Network error. Please check your connection and try again." };
+    return {
+      ok: false,
+      error: "Network error. Please check your connection and try again.",
+    };
   }
 }
 
-export function ContactForm() {
+export function ContactForm({ className = "" }: { className?: string }) {
   const [status, setStatus] = useState<Status>({ state: "idle" });
   const [fieldErrors, setFieldErrors] = useState<ContactFieldErrors>({});
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
@@ -46,7 +52,10 @@ export function ContactForm() {
     event.preventDefault();
     const form = event.currentTarget;
     if (!turnstileToken) {
-      setStatus({ state: "error", message: "Please complete the verification check." });
+      setStatus({
+        state: "error",
+        message: "Please complete the verification check.",
+      });
       return;
     }
 
@@ -68,7 +77,7 @@ export function ContactForm() {
   const submitting = status.state === "submitting";
 
   return (
-    <div className="w-full rounded-[14px] border border-line bg-[#121212]/40 p-7 backdrop-blur-md sm:p-11">
+    <div className={`w-full ${className}`}>
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
         <Field id="name" label="Name" error={fieldErrors.name}>
           <input
@@ -90,7 +99,11 @@ export function ContactForm() {
           />
         </Field>
 
-        <Field id="projectType" label="Project Type" error={fieldErrors.projectType}>
+        <Field
+          id="projectType"
+          label="Project Type"
+          error={fieldErrors.projectType}
+        >
           <input
             {...inputProps("projectType", fieldErrors)}
             type="text"
@@ -108,10 +121,18 @@ export function ContactForm() {
         </Field>
 
         {/* Honeypot: hidden from people and assistive tech. */}
-        <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <div
+          aria-hidden
+          className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
+        >
           <label>
             Company
-            <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" />
+            <input
+              type="text"
+              name={HONEYPOT_FIELD}
+              tabIndex={-1}
+              autoComplete="off"
+            />
           </label>
         </div>
 
@@ -125,16 +146,20 @@ export function ContactForm() {
           <button
             type="submit"
             disabled={submitting || !turnstileToken}
-            className="cursor-pointer rounded-md bg-white px-7 py-4 text-sm font-bold tracking-[2px] text-ink uppercase transition duration-300 hover:-translate-y-0.5 hover:bg-[#d0d0d0] disabled:cursor-wait disabled:opacity-60 disabled:hover:translate-y-0"
+            className="cursor-pointer rounded-md bg-white px-7 py-4 text-sm font-bold tracking-[2px] text-ink uppercase transition-colors duration-300 hover:bg-highlight focus-visible:bg-highlight disabled:cursor-wait disabled:opacity-60 disabled:hover:bg-white"
           >
             {submitting ? "Sending..." : "Send Message"}
           </button>
 
           <p role="status" aria-live="polite" className="text-sm">
             {status.state === "success" && (
-              <span className="text-white">Thanks! Your message is on its way.</span>
+              <span className="text-white">
+                Thanks! Your message is on its way.
+              </span>
             )}
-            {status.state === "error" && <span className="text-red-400">{status.message}</span>}
+            {status.state === "error" && (
+              <span className="text-red-400">{status.message}</span>
+            )}
           </p>
         </div>
       </form>
@@ -143,7 +168,7 @@ export function ContactForm() {
 }
 
 const inputClass =
-  "w-full rounded-md border border-line bg-white/4 px-4.5 py-3.5 text-[0.95rem] text-white outline-none transition-colors duration-300 placeholder:text-[#555] focus:border-white/40 focus:bg-white/7 aria-invalid:border-red-400/70";
+  "w-full rounded-md border border-transparent bg-[#25282d] px-4.5 py-3.5 text-[0.95rem] text-white outline-none transition-colors duration-300 placeholder:text-white/30 focus:border-highlight/60 aria-invalid:border-red-400/70";
 
 function inputProps(field: ContactField, errors: ContactFieldErrors) {
   return {
@@ -169,7 +194,10 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-xs font-bold tracking-[2px] uppercase">
+      <label
+        htmlFor={id}
+        className="text-xs font-bold tracking-[2px] text-white/70 uppercase"
+      >
         {label}
       </label>
       {children}

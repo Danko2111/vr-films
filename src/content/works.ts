@@ -38,13 +38,13 @@ export const works: Work[] = [
   },
   {
     slug: "laser-tag",
-    title: "Laser Tag",
+    title: "Nu-Zone Laser Tag",
     category: "Action Commercial",
     year: 2025,
     youtubeId: "gCjRBbYkJUk",
     poster: lasertag,
     previewSrc: "/videos/lasertag.mp4",
-    featured: false,
+    featured: true,
   },
   {
     slug: "halloween-community-festival",

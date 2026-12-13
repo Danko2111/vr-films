@@ -10,7 +10,7 @@ export function Eyebrow({ children }: { children: ReactNode }) {
   );
 }
 
-/** Large serif page heading. */
+/** Large uppercase page heading in the site sans. */
 export function PageTitle({
   children,
   className = "",
@@ -20,7 +20,7 @@ export function PageTitle({
 }) {
   return (
     <h1
-      className={`font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.05] font-bold tracking-[1px] uppercase select-none ${className}`}
+      className={`text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.05] font-extrabold tracking-[-0.02em] uppercase select-none ${className}`}
     >
       {children}
     </h1>

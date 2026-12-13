@@ -5,22 +5,33 @@ import type { Work } from "@/types/content";
 type WorkMediaProps = {
   work: Work;
   videoRef: Ref<HTMLVideoElement>;
+  /** True once the preview is rendering frames; it fades in only then. */
+  playing: boolean;
+  onPlaying: () => void;
   sizes: string;
-  /** Classes applied to both layers on hover of the parent `group`. */
-  hoverScale: string;
+  /** Optional hover zoom classes, applied to the single wrapper around both layers. */
+  hoverScale?: string;
   preload?: boolean;
 };
 
 /**
- * Poster still with a muted preview loop stacked on top. The preview fades in
- * while the parent `group` is hovered; playback is driven by `useHoverVideo`.
+ * Poster still with a muted preview loop stacked on top. Playback is driven by
+ * `useAutoplayVideo`. Both layers sit in one wrapper that does any hover zoom,
+ * so they never drift against each other.
  */
-export function WorkMedia({ work, videoRef, sizes, hoverScale, preload = false }: WorkMediaProps) {
-  const layer =
-    "media-locked absolute inset-0 size-full object-cover backface-hidden scale-[1.002] transition-[scale,opacity] duration-800 ease-out-expo";
-
+export function WorkMedia({
+  work,
+  videoRef,
+  playing,
+  onPlaying,
+  sizes,
+  hoverScale = "",
+  preload = false,
+}: WorkMediaProps) {
   return (
-    <>
+    <span
+      className={`absolute inset-0 block scale-[1.002] transition-[scale] duration-800 ease-out-expo will-change-[scale] ${hoverScale}`}
+    >
       <Image
         src={work.poster}
         alt=""
@@ -28,7 +39,7 @@ export function WorkMedia({ work, videoRef, sizes, hoverScale, preload = false }
         sizes={sizes}
         preload={preload}
         placeholder="blur"
-        className={`${layer} ${hoverScale}`}
+        className="media-locked object-cover"
       />
       <video
         ref={videoRef}
@@ -37,10 +48,13 @@ export function WorkMedia({ work, videoRef, sizes, hoverScale, preload = false }
         playsInline
         preload="none"
         aria-hidden
-        className={`${layer} opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 ${hoverScale}`}
+        onPlaying={onPlaying}
+        className={`media-locked absolute inset-0 size-full object-cover transition-opacity duration-500 ${
+          playing ? "opacity-100" : "opacity-0"
+        }`}
       >
         <source src={work.previewSrc} type="video/mp4" />
       </video>
-    </>
+    </span>
   );
 }
