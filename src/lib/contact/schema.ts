@@ -13,6 +13,9 @@ export type ContactResponse =
   | { ok: true }
   | { ok: false; error: string; fieldErrors?: ContactFieldErrors };
 
+/** Body field carrying the Cloudflare Turnstile token. */
+export const TURNSTILE_FIELD = "turnstileToken";
+
 /** Hidden field real visitors never fill in; bots usually do. */
 export const HONEYPOT_FIELD = "company";
 

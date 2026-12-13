@@ -1,13 +1,17 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   CONTACT_LIMITS,
   HONEYPOT_FIELD,
+  TURNSTILE_FIELD,
   type ContactField,
   type ContactFieldErrors,
   type ContactResponse,
 } from "@/lib/contact/schema";
+import { TurnstileWidget, type TurnstileHandle } from "./TurnstileWidget";
+
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
 type Status =
   | { state: "idle" }
@@ -15,8 +19,11 @@ type Status =
   | { state: "success" }
   | { state: "error"; message: string };
 
-async function submitContact(form: HTMLFormElement): Promise<ContactResponse> {
-  const payload = Object.fromEntries(new FormData(form));
+async function submitContact(
+  form: HTMLFormElement,
+  turnstileToken: string,
+): Promise<ContactResponse> {
+  const payload = { ...Object.fromEntries(new FormData(form)), [TURNSTILE_FIELD]: turnstileToken };
   try {
     const response = await fetch("/api/contact", {
       method: "POST",
@@ -32,15 +39,23 @@ async function submitContact(form: HTMLFormElement): Promise<ContactResponse> {
 export function ContactForm() {
   const [status, setStatus] = useState<Status>({ state: "idle" });
   const [fieldErrors, setFieldErrors] = useState<ContactFieldErrors>({});
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const turnstileRef = useRef<TurnstileHandle>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
+    if (!turnstileToken) {
+      setStatus({ state: "error", message: "Please complete the verification check." });
+      return;
+    }
 
     setStatus({ state: "submitting" });
     setFieldErrors({});
 
-    const result = await submitContact(form);
+    const result = await submitContact(form, turnstileToken);
+    // Each token can only be verified once, so always start a fresh check.
+    turnstileRef.current?.reset();
     if (result.ok) {
       form.reset();
       setStatus({ state: "success" });
@@ -100,10 +115,16 @@ export function ContactForm() {
           </label>
         </div>
 
-        <div className="mt-2 flex flex-wrap items-center gap-5">
+        <TurnstileWidget
+          ref={turnstileRef}
+          siteKey={TURNSTILE_SITE_KEY}
+          onTokenChange={setTurnstileToken}
+        />
+
+        <div className="flex flex-wrap items-center gap-5">
           <button
             type="submit"
-            disabled={submitting}
+            disabled={submitting || !turnstileToken}
             className="cursor-pointer rounded-md bg-white px-7 py-4 text-sm font-bold tracking-[2px] text-ink uppercase transition duration-300 hover:-translate-y-0.5 hover:bg-[#d0d0d0] disabled:cursor-wait disabled:opacity-60 disabled:hover:translate-y-0"
           >
             {submitting ? "Sending..." : "Send Message"}
