@@ -2,6 +2,7 @@ import "server-only";
 
 import { Resend } from "resend";
 import { siteConfig } from "@/config/site";
+import { ContactNotificationEmail, NOT_SPECIFIED } from "@/emails/ContactNotificationEmail";
 import type { ContactSubmission } from "./schema";
 
 function requireEnv(name: string) {
@@ -16,14 +17,16 @@ export async function sendContactEmail(submission: ContactSubmission) {
   const to = process.env.CONTACT_TO_EMAIL || siteConfig.email;
   const from = requireEnv("CONTACT_FROM_EMAIL");
 
-  const projectType = submission.projectType || "Not specified";
+  const projectType = submission.projectType || NOT_SPECIFIED;
 
-  // Plain text only: visitor input is never interpreted as HTML.
+  // React escapes all visitor input; the plain-text part is for clients
+  // that don't render HTML.
   const { error } = await resend.emails.send({
     from,
     to,
     replyTo: submission.email,
     subject: `New enquiry from ${submission.name} (${projectType})`,
+    react: <ContactNotificationEmail {...submission} />,
     text: [
       `Name: ${submission.name}`,
       `Email: ${submission.email}`,
