@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { BackdropImage } from "@/components/layout/BackdropImage";
+import { CinematicBackdrop } from "@/components/layout/CinematicBackdrop";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow, PageTitle } from "@/components/ui/Typography";
@@ -16,7 +16,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <BackdropImage dim="strong" />
+      <CinematicBackdrop />
       <main className="relative z-10 min-h-[calc(100svh-var(--spacing-header))] pb-30">
         <Container
           as="section"

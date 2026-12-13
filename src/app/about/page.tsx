@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { BackdropImage } from "@/components/layout/BackdropImage";
+import { CinematicBackdrop } from "@/components/layout/CinematicBackdrop";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow, PageTitle } from "@/components/ui/Typography";
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <BackdropImage />
+      <CinematicBackdrop />
       <main className="relative z-10">
         <Container
           as="section"
