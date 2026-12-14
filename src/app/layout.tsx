@@ -22,8 +22,8 @@ const philosopher = Philosopher({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.shortName} — ${siteConfig.tagline}`,
-    template: `%s — ${siteConfig.name}`,
+    default: siteConfig.name,
+    template: "%s - VR Films",
   },
   description: siteConfig.description,
   openGraph: {
