@@ -19,7 +19,7 @@ export function WorkLabels({ work }: { work: Work }) {
         className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black/60 to-transparent"
       />
       <span className="absolute right-4 bottom-4 left-4 flex items-baseline justify-between gap-4 [text-shadow:0_1px_6px_rgb(0_0_0/0.5)] sm:right-6 sm:bottom-5 sm:left-6">
-        <span className="max-w-full shrink-0 truncate text-xl font-bold tracking-[-0.3px] whitespace-nowrap text-white transition-colors duration-300 group-hover:text-highlight group-focus-visible:text-highlight sm:text-2xl lg:text-[1.75rem]">
+        <span className="max-w-full shrink-0 truncate text-xl whitespace-nowrap text-white transition-colors duration-300 group-hover:text-highlight group-focus-visible:text-highlight sm:text-2xl sm:tracking-heading-sm lg:text-[1.75rem]">
           {work.title}
         </span>
         <span

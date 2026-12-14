@@ -45,7 +45,7 @@ export default function AboutPage() {
             {/* Title spans the full pane; sized in container units so it scales with the pane's width. */}
             <div className="relative">
               <Eyebrow>Background &amp; Focus</Eyebrow>
-              <AboutIntro className="mt-5 text-[clamp(1.9rem,6.8cqw,5.1rem)] leading-[1.02]" />
+              <AboutIntro className="mt-5 text-[clamp(1.9rem,6.8cqw,5.1rem)] leading-[1.02] tracking-heading-md" />
             </div>
 
             {/*

@@ -53,7 +53,7 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
           ref={closeButtonRef}
           type="button"
           onClick={onClose}
-          className="absolute -top-11 right-0 cursor-pointer text-lg font-semibold tracking-[2px] uppercase"
+          className="absolute -top-11 right-0 cursor-pointer text-lg uppercase"
         >
           × Close
         </button>

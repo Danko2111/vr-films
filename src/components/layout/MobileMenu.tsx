@@ -76,7 +76,7 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
                   href={href}
                   onClick={onClose}
                   aria-current={active ? "page" : undefined}
-                  className={`block py-2 text-5xl font-extrabold tracking-[-0.02em] uppercase transition-colors ${
+                  className={`block py-2 text-5xl tracking-heading-md uppercase transition-colors ${
                     active ? "text-white" : "text-white/50 hover:text-white"
                   }`}
                 >
@@ -88,7 +88,7 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
         </ul>
       </nav>
 
-      <div className="flex flex-col gap-2 border-t border-line pt-6 text-sm tracking-[1px] text-muted uppercase">
+      <div className="flex flex-col gap-2 border-t border-line pt-6 text-sm text-muted uppercase">
         <a href={`mailto:${siteConfig.email}`} className="hover:text-white">
           {siteConfig.email}
         </a>

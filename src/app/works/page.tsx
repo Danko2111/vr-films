@@ -19,7 +19,7 @@ export default function WorksPage() {
         <div className="pt-40 pb-35">
           <div className="px-6 pb-12 lg:px-8">
             <Eyebrow>Portfolio Archive</Eyebrow>
-            <PageTitle className="mt-3">All Works</PageTitle>
+            <PageTitle className="mt-3 tracking-heading-md">All Works</PageTitle>
           </div>
 
           <section aria-label="All works" className="px-2">

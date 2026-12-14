@@ -14,12 +14,12 @@ export function ProfileDetails({
 }) {
   return (
     <dl
-      className={`flex flex-col gap-4 border-t border-line pt-7 text-sm tracking-[1.5px] uppercase ${className}`}
+      className={`flex flex-col gap-4 border-t border-line pt-7 text-sm uppercase ${className}`}
     >
       {details.map(({ label, value }) => (
         <div key={label} className="flex items-center justify-between gap-4">
-          <dt className="font-semibold text-muted">{label}</dt>
-          <dd className="text-right font-bold">{value}</dd>
+          <dt className="text-muted">{label}</dt>
+          <dd className="text-right">{value}</dd>
         </div>
       ))}
     </dl>

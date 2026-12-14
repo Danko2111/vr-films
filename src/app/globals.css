@@ -10,8 +10,17 @@
   --color-line: rgb(255 255 255 / 0.1);
 
   /* Typography (variables are injected by next/font in the root layout) */
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-philosopher), ui-serif, Georgia, serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-philosopher), ui-serif, Georgia, serif; /* home hero only */
+
+  /* Heading tracking, tightened by size and rounded to whole pixels.
+     Text under 24px (body, labels, nav) keeps the font's own spacing.
+       heading-sm  -1px  24–47px
+       heading-md  -2px  48–95px
+       heading-lg  -3px  96px and up */
+  --tracking-heading-sm: -1px;
+  --tracking-heading-md: -2px;
+  --tracking-heading-lg: -3px;
 
   /* Layout */
   --container-site: 85rem; /* 1360px */
@@ -39,6 +48,14 @@
   body {
     @apply bg-ink font-sans text-white antialiased;
     overflow-x: hidden;
+    font-weight: 400;
+  }
+
+  /* One weight site-wide: stop headings, bold tags and form controls from
+     picking their own. */
+  h1, h2, h3, h4, h5, h6, b, strong, th, dt, button, input, textarea, select {
+    font-weight: inherit;
+    letter-spacing: inherit;
   }
 
   ::selection {

@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site";
 export function AboutIntro({ className = "" }: { className?: string }) {
   return (
     <h1
-      className={`font-extrabold tracking-[-0.03em] text-balance ${className}`}
+      className={`text-balance ${className}`}
     >
       I&apos;m {about.ownerName}, a freelance videographer and filmmaker
       operating under {siteConfig.name}.

@@ -41,7 +41,7 @@ export default function ContactPage() {
             <div className="relative z-10 flex w-full flex-col gap-6 px-6 pt-40 pb-12 sm:px-10 lg:px-16 lg:pt-[calc(var(--spacing-header)+2rem)] lg:pb-16">
               <div>
                 <Eyebrow>Get in touch</Eyebrow>
-                <PageTitle className="mt-3 text-[clamp(3rem,7vw,7rem)] leading-[0.92] [text-shadow:0_10px_30px_rgb(0_0_0/0.5)]">
+                <PageTitle className="mt-3 text-[clamp(3rem,7vw,7rem)] leading-[0.92] tracking-heading-lg [text-shadow:0_10px_30px_rgb(0_0_0/0.5)]">
                   Ready to
                   <br />
                   start?
@@ -52,11 +52,11 @@ export default function ContactPage() {
                 hello? Fill out the form or reach out directly.
               </p>
 
-              <ul className="flex flex-col gap-3 text-[0.95rem] tracking-[0.5px] text-white/75">
+              <ul className="flex flex-col gap-3 text-[0.95rem] text-white/75">
                 <li>
                   <a
                     href={mailto}
-                    className="group inline-flex items-center gap-3 text-lg font-bold text-white transition-colors duration-300 hover:text-highlight"
+                    className="group inline-flex items-center gap-3 text-lg text-white transition-colors duration-300 hover:text-highlight"
                   >
                     <MailIcon />
                     {siteConfig.email}

@@ -146,7 +146,7 @@ export function ContactForm({ className = "" }: { className?: string }) {
           <button
             type="submit"
             disabled={submitting || !turnstileToken}
-            className="cursor-pointer rounded-md bg-white px-7 py-4 text-sm font-bold tracking-[2px] text-ink uppercase transition-colors duration-300 hover:bg-highlight focus-visible:bg-highlight disabled:cursor-wait disabled:opacity-60 disabled:hover:bg-white"
+            className="cursor-pointer rounded-md bg-white px-7 py-4 text-sm text-ink uppercase transition-colors duration-300 hover:bg-highlight focus-visible:bg-highlight disabled:cursor-wait disabled:opacity-60 disabled:hover:bg-white"
           >
             {submitting ? "Sending..." : "Send Message"}
           </button>
@@ -196,7 +196,7 @@ function Field({
     <div className="flex flex-col gap-2">
       <label
         htmlFor={id}
-        className="text-xs font-bold tracking-[2px] text-white/70 uppercase"
+        className="text-xs text-white/70 uppercase"
       >
         {label}
       </label>
